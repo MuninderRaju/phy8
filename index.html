@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Physics Mock Test - Part 8</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fafafa; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #1b5e20, #4caf50); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #c8e6c9; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #a5d6a7; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #1b5e20; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #f1f8e9; border-color: #1b5e20; }
+        #submit-btn { width: 100%; padding: 15px; background: #1b5e20; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #1b5e20; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #1b5e20; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Physics Paper-2: Part 8</h1>
+        <p>Magnetism & Electromagnetism - Application Questions (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #1b5e20; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Physics Part 8 Results</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. The natural magnet is also known as: | ప్రకృతి సిద్ధ అయస్కాంతాన్ని ఏమని పిలుస్తారు?", options: ["Iron", "Magnetite (Lodestone) | లోడ్‌స్టోన్ (మెగ్నటైట్)", "Steel", "Copper"], correct: 1 },
+        { q: "2. Like poles of two magnets ____ each other. | రెండు అయస్కాంతాల సజాతి ధ్రువాలు ఒకదానికొకటి ____.", options: ["Attract | ఆకర్షించుకుంటాయి", "Repel | వికర్షించుకుంటాయి", "Do nothing", "Break"], correct: 1 },
+        { q: "3. Magnetic field lines emerge from ____ and enter at ____. | అయస్కాంత బలరేఖలు ____ నుండి బయలుదేరి ____ వద్ద ముగుస్తాయి.", options: ["South, North", "North pole, South pole | ఉత్తర ధ్రువం, దక్షిణ ధ్రువం", "East, West", "Center, Poles"], correct: 1 },
+        { q: "4. Which material is most suitable for making permanent magnets? | శాశ్వత అయస్కాంతాల తయారీకి ఏ పదార్థం అత్యంత అనువైనది?", options: ["Soft iron | మెత్తని ఇనుము", "Steel | ఉక్కు (Steel)", "Aluminum", "Lead"], correct: 1 },
+        { q: "5. The space around a magnet where its influence is felt is: | అయస్కాంత ప్రభావం ఉన్న ప్రాంతాన్ని ఏమంటారు?", options: ["Magnetic flux", "Magnetic field | అయస్కాంత క్షేత్రం", "Magnetic pole", "None"], correct: 1 },
+        { q: "6. A freely suspended magnet always points in which direction? | స్వేచ్ఛగా వేలాడదీసిన అయస్కాంతం ఎల్లప్పుడూ ఏ దిశను సూచిస్తుంది?", options: ["East-West", "North-South | ఉత్తర-దక్షిణ", "Up-Down", "Vertical"], correct: 1 },
+        { q: "7. Magnetic field lines: | అయస్కాంత బలరేఖలు:", options: ["Intersect each other", "Never intersect | ఒకదానికొకటి ఖండించుకోవు", "Are straight lines", "None"], correct: 1 },
+        { q: "8. A current carrying wire behaves like a: | విద్యుత్ ప్రవహిస్తున్న తీగ దేనిలా ప్రవర్తిస్తుంది?", options: ["Insulator", "Magnet | అయస్కాంతం", "Resistor", "Generator"], correct: 1 },
+        { q: "9. Electromagnet is a: | విద్యుత్ అయస్కాంతం అనేది ఒక:", options: ["Permanent magnet", "Temporary magnet | తాత్కాలిక అయస్కాంతం", "Natural magnet", "None"], correct: 1 },
+        { q: "10. The core of an electromagnet is made of: | విద్యుత్ అయస్కాంతం యొక్క కోర్ దేనితో తయారవుతుంది?", options: ["Steel", "Soft iron | మెత్తని ఇనుము", "Copper", "Plastic"], correct: 1 },
+        { q: "11. Electromagnetic induction was discovered by: | విద్యుత్ అయస్కాంత ప్రేరణను కనుగొన్నది ఎవరు?", options: ["Oersted", "Michael Faraday | మైకేల్ ఫారడే", "Newton", "Ampere"], correct: 1 },
+        { q: "12. Electric Generator works on the principle of: | విద్యుత్ జనరేటర్ ఏ సూత్రంపై పనిచేస్తుంది?", options: ["Magnetic effect of current", "Electromagnetic induction | విద్యుత్ అయస్కాంత ప్రేరణ", "Heating effect", "Chemical effect"], correct: 1 },
+        { q: "13. In India, AC supply has a frequency of: | భారతదేశంలో AC విద్యుత్ పౌనఃపున్యం ఎంత?", options: ["60 Hz", "50 Hz | 50 Hz", "100 Hz", "220 Hz"], correct: 1 },
+        { q: "14. A device that converts electrical energy into mechanical energy is: | విద్యుత్ శక్తిని యాంత్రిక శక్తిగా మార్చే పరికరం ఏది?", options: ["Generator", "Electric Motor | విద్యుత్ మోటార్", "Transformer", "Bulb"], correct: 1 },
+        { q: "15. The strength of an electromagnet can be increased by: | విద్యుత్ అయస్కాంతం యొక్క బలాన్ని ఎలా పెంచవచ్చు?", options: ["Increasing current | విద్యుత్ ప్రవాహాన్ని పెంచడం ద్వారా", "Increasing number of turns | చుట్ల సంఖ్యను పెంచడం ద్వారా", "Both A and B | A మరియు B రెండూ", "None"], correct: 2 },
+        { q: "16. Which rule is used to find the direction of magnetic field around a wire? | తీగ చుట్టూ అయస్కాంత క్షేత్ర దిశను కనుగొనడానికి ఏ నియమాన్ని వాడతారు?", options: ["Right hand thumb rule | కుడిచేతి బొటనవేలు నియమం", "Left hand rule", "Ohm's Law", "Snell's Law"], correct: 0 },
+        { q: "17. Fleming's Left Hand Rule is used to find the direction of: | ఫ్లెమింగ్ ఎడమచేతి నియమం దేని దిశను కనుగొనడానికి వాడతారు?", options: ["Magnetic field", "Induced current", "Force on a conductor | వాహకంపై పనిచేసే బలం", "Voltage"], correct: 2 },
+        { q: "18. Transformer works on: | ట్రాన్స్‌ఫార్మర్ దేనిపై పనిచేస్తుంది?", options: ["DC only", "AC only | AC విద్యుత్ మాత్రమే", "Both", "None"], correct: 1 },
+        { q: "19. The unit of Magnetic Flux is: | అయస్కాంత అభివాహం (Magnetic Flux) యొక్క ప్రమాణం ఏది?", options: ["Tesla", "Weber | వెబర్", "Ampere", "Volt"], correct: 1 },
+        { q: "20. The unit of Magnetic Induction (B) is: | అయస్కాంత ప్రేరణ (B) యొక్క ప్రమాణం ఏది?", options: ["Weber", "Tesla | టెస్లా", "Ohm", "Farad"], correct: 1 },
+        { q: "21. A solenoid acts like a: | సోలెనాయిడ్ దేనిలా పనిచేస్తుంది?", options: ["Horse-shoe magnet", "Bar magnet | దండ అయస్కాంతం", "U-shaped magnet", "None"], correct: 1 },
+        { q: "22. The magnetism of a magnet can be destroyed by: | అయస్కాంతత్వాన్ని ఎలా పోగొట్టవచ్చు?", options: ["Heating | వేడి చేయడం ద్వారా", "Hammering | సుత్తితో కొట్టడం ద్వారా", "Dropping from height", "All of the above | పైవన్నీ"], correct: 3 },
+        { q: "23. Earth's magnetic north pole is near its: | భూమి యొక్క అయస్కాంత ఉత్తర ధ్రువం ఎక్కడ ఉంటుంది?", options: ["Geographic North", "Geographic South | భౌగోళిక దక్షిణ ధ్రువం వద్ద", "Equator", "None"], correct: 1 },
+        { q: "24. Magnetic field is strongest at: | అయస్కాంత క్షేత్రం ఎక్కడ బలంగా ఉంటుంది?", options: ["Center of magnet", "Poles of magnet | అయస్కాంత ధ్రువాల వద్ద", "Away from magnet", "Everywhere equal"], correct: 1 },
+        { q: "25. Which device protects buildings from lightning? | మెరుపుల నుండి భవనాలను రక్షించే పరికరం ఏది?", options: ["Fuse", "Lightning conductor | తటిద్వాహకం", "Generator", "Motor"], correct: 1 },
+        { q: "26. Galvanometer is used to: | గాల్వనోమీటర్ దేనికోసం వాడతారు?", options: ["Measure large currents", "Detect small currents | స్వల్ప విద్యుత్ ప్రవాహాలను గుర్తించడానికి", "Measure voltage", "Change AC to DC"], correct: 1 },
+        { q: "27. In Fleming's Left Hand Rule, the middle finger points to: | ఫ్లెమింగ్ ఎడమచేతి నియమంలో మధ్యవేలు దేనిని సూచిస్తుంది?", options: ["Force", "Magnetic field", "Direction of current | విద్యుత్ ప్రవాహ దిశ", "Voltage"], correct: 2 },
+        { q: "28. An instrument used to find directions is: | దిశలను తెలుసుకోవడానికి వాడే పరికరం ఏది?", options: ["Barometer", "Magnetic Compass | అయస్కాంత దిక్సూచి", "Ammeter", "Microscope"], correct: 1 },
+        { q: "29. Who showed that electricity and magnetism are related? | విద్యుత్ మరియు అయస్కాంతత్వానికి సంబంధం ఉందని నిరూపించింది ఎవరు?", options: ["Newton", "Hans Christian Oersted | ఆయిర్‌స్టెడ్", "Dalton", "Bohr"], correct: 1 },
+        { q: "30. Step-up transformer increases: | స్టెప్-అప్ ట్రాన్స్‌ఫార్మర్ దేనిని పెంచుతుంది?", options: ["Current", "Voltage | వోల్టేజ్", "Frequency", "Power"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
